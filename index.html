@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>miArgentina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            max-width: 100%;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0077b6 0%, #005691 100%);
+            color: white;
+            padding: 20px 16px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .app-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .user-icon {
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .user-greeting h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .user-greeting p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .container {
+            padding: 16px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0077b6;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0077b6 0%, #005691 100%);
+            color: white;
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+        
+        .status-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .status-success {
+            background-color: #e6f7ee;
+            color: #0a7846;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0077b6 0%, #005691 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .service-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .quick-access {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+        
+        .quick-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .quick-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0077b6;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .quick-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .footer {
+            background-color: white;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c757d;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .section-title {
+            font-weight: 600;
+            margin: 24px 0 16px;
+            color: #0077b6;
+            font-size: 1.1rem;
+        }
+        
+        /* Estilos para pantallas específicas */
+        .screen {
+            display: none;
+        }
+        
+        #main-screen {
+            display: block;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .dni-info {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .dni-info p {
+            margin: 8px 0;
+        }
+        
+        .dni-info strong {
+            color: #0077b6;
+        }
+        
+        .pin-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 5px;
+        }
+        
+        .dni-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+            position: relative;
+        }
+        
+        .dni-card-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0077b6;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .dni-card-content {
+            margin-bottom: 20px;
+        }
+        
+        .dni-card-content p {
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #0077b6;
+            background: white;
+            color: #0077b6;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .action-btn.primary {
+            background: #0077b6;
+            color: white;
+        }
+        
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            border-top: 1px solid #e0e0e0;
+            z-index: 100;
+        }
+        
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        
+        .tab-item.active {
+            color: #0077b6;
+        }
+        
+        .tab-icon {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        /* Estilos para el editor de DNI */
+        .edit-dni-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #0077b6;
+            font-size: 1rem;
+        }
+        
+        .edit-dni-screen {
+            background: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .edit-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .form-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-save {
+            background: #0077b6;
+            color: white;
+        }
+        
+        .dni-photo-container {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .dni-photo {
+            width: 120px;
+            height: 150px;
+            background: #f0f0f0;
+            margin: 0 auto;
+            border: 1px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .change-photo-btn {
+            margin-top: 10px;
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #0077b6;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        /* Mejoras para móviles */
+        @media (max-width: 480px) {
+            .service-icon, .quick-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .service-name, .quick-name {
+                font-size: 0.7rem;
+            }
+            
+            .services-grid, .quick-access {
+                gap: 12px;
+            }
+            
+            .header {
+                padding: 15px 12px 12px;
+            }
+            
+            .container {
+                padding: 12px;
+            }
+            
+            .dni-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla Principal -->
+    <div id="main-screen" class="screen">
+        <div class="header">
+            <div class="app-name">miArgentina</div>
+            <div class="user-info">
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-greeting">
+                    <h1>Lautaro</h1>
+                    <p>¡Hola, Lautaro!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="card">
+                <div class="card-title"><i class="far fa-calendar-alt"></i> Turnos</div>
+                <p>No tienes turnos programados.</p>
+                <button class="btn btn-primary">Sacar turno</button>
+            </div>
+            
+            <div class="status-message status-success">
+                <i class="fas fa-check-circle"></i>
+                ¡Todas tus credenciales están al día!
+            </div>
+            
+            <h2 class="section-title">¿Qué necesitas hoy?</h2>
+            
+            <div class="services-grid">
+                <div class="service-item" onclick="showScreen('dni-digital-screen')">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="service-name">Documentos</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="service-name">Vehículos</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="service-name">Salud</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="service-name">Trabajo</div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Acceso rápido</h2>
+            
+            <div class="quick-access">
+                <div class="quick-item">
+                    <div class="quick-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="quick-name">Cobros</div>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="quick-name">Trámites</div>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon">
+                        <i class="far fa-calendar"></i>
+                    </div>
+                    <div class="quick-name">Turnos</div>
+                </div>
+                <div class="quick-item">
+                    <div class="quick-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="quick-name">Hijos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pantalla de DNI Digital -->
+    <div id="dni-digital-screen" class="screen">
+        <div class="header">
+            <button class="back-button" onclick="showScreen('main-screen')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="app-name">DNI Digital</div>
+        </div>
+        
+        <div class="container">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-lock"></i> Ingresá tu PIN de acceso</div>
+                <input type="password" class="pin-input" maxlength="6" placeholder="123456" value="123456">
+                <button class="btn btn-primary" onclick="showScreen('dni-detail-screen')">Ingresar</button>
+                
+                <p style="text-align: center; margin-top: 15px; color: #0077b6;">
+                    <i class="fas fa-question-circle"></i> Olvidé mi PIN
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pantalla de Detalle de DNI -->
+    <div id="dni-detail-screen" class="screen">
+        <div class="header">
+            <button class="back-button" onclick="showScreen('dni-digital-screen')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="app-name">DNI Digital</div>
+        </div>
+        
+        <div class="container">
+            <div class="dni-card">
+                <button class="edit-dni-button" onclick="showEditDniScreen()">
+                    <i class="fas fa-pen"></i>
+                </button>
+                
+                <div class="dni-card-header">
+                    <span id="dni-name">LAUTARO CUENYA</span>
+                </div>
+                
+                <div class="dni-card-content">
+                    <p><strong>Apellido / Surname</strong><br><span id="dni-surname">CUENYA</span></p>
+                    <p><strong>Nombre / Name</strong><br><span id="dni-firstname">LAUTARO</span></p>
+                    <p><strong>Sexo / Sex</strong><br><span id="dni-gender">M</span></p>
+                    <p><strong>Nacionalidad/ Nationality</strong><br><span id="dni-nationality">ARGENTINA</span></p>
+                    <p><strong>Fecha de nacimiento/ Date of birth</strong><br><span id="dni-birthdate">01 DIC/ DEC 2007</span></p>
+                    <p><strong>Fecha de emisión / Date of issue</strong><br><span id="dni-issue">13 DIC/ DEC 2023</span></p>
+                    <p><strong>Fecha de vencimiento / Date of expiry</strong><br><span id="dni-expiry">13 DIC/ DEC 2038</span></p>
+                    <p><strong>Documento / Document</strong><br><span id="dni-number">50028015</span></p>
+                    <p><strong>Trámite No/ Of. ident.</strong><br><span id="dni-process">00648833190</span></p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn">Ver detalle</button>
+                    <button class="action-btn">Desactivar DNI</button>
+                    <button class="action-btn">Verificar código QR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pantalla de Edición de DNI (oculta inicialmente) -->
+    <div id="edit-dni-screen" class="edit-dni-screen">
+        <div class="header">
+            <button class="back-button" onclick="hideEditDniScreen()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="app-name">Editar DNI</div>
+        </div>
+        
+        <div class="container">
+            <div class="dni-photo-container">
+                <div class="dni-photo">
+                    Foto del DNI<br>(120x150px)
+                </div>
+                <button class="change-photo-btn">Cambiar foto</button>
+            </div>
+            
+            <div class="edit-form">
+                <div class="form-group">
+                    <label for="edit-surname">Apellido</label>
+                    <input type="text" id="edit-surname" value="CUENYA">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-firstname">Nombre</label>
+                    <input type="text" id="edit-firstname" value="LAUTARO">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-gender">Sexo</label>
+                    <input type="text" id="edit-gender" value="M">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-nationality">Nacionalidad</label>
+                    <input type="text" id="edit-nationality" value="ARGENTINA">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-birthdate">Fecha de nacimiento</label>
+                    <input type="text" id="edit-birthdate" value="01 DIC/ DEC 2007">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-issue">Fecha de emisión</label>
+                    <input type="text" id="edit-issue" value="13 DIC/ DEC 2023">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-expiry">Fecha de vencimiento</label>
+                    <input type="text" id="edit-expiry" value="13 DIC/ DEC 2038">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-number">Número de documento</label>
+                    <input type="text" id="edit-number" value="50028015">
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-process">Número de trámite</label>
+                    <input type="text" id="edit-process" value="00648833190">
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn-cancel" onclick="hideEditDniScreen()">Cancelar</button>
+                    <button class="btn-save" onclick="saveDniData()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-bar">
+        <div class="tab-item active">
+            <div class="tab-icon"><i class="fas fa-home"></i></div>
+            <div>Inicio</div>
+        </div>
+        <div class="tab-item" onclick="showScreen('dni-digital-screen')">
+            <div class="tab-icon"><i class="fas fa-id-card"></i></div>
+            <div>Documentos</div>
+        </div>
+        <div class="tab-item">
+            <div class="tab-icon"><i class="fas fa-calendar"></i></div>
+            <div>Turnos</div>
+        </div>
+        <div class="tab-item">
+            <div class="tab-icon"><i class="fas fa-user"></i></div>
+            <div>Perfil</div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        miArgentina - Réplica funcional<br>
+        Última actualización: <span id="currentDateTime"></span>
+    </div>
+
+    <script>
+        // Función para mostrar una pantalla específica y ocultar las demás
+        function showScreen(screenId) {
+            // Ocultar todas las pantallas
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.style.display = 'none';
+            });
+            
+            // Mostrar la pantalla solicitada
+            document.getElementById(screenId).style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Mostrar pantalla de edición de DNI
+        function showEditDniScreen() {
+            document.getElementById('edit-dni-screen').style.display = 'block';
+        }
+        
+        // Ocultar pantalla de edición de DNI
+        function hideEditDniScreen() {
+            document.getElementById('edit-dni-screen').style.display = 'none';
+        }
+        
+        // Guardar datos editados del DNI
+        function saveDniData() {
+            // Obtener valores de los campos de edición
+            const surname = document.getElementById('edit-surname').value;
+            const firstname = document.getElementById('edit-firstname').value;
+            const gender = document.getElementById('edit-gender').value;
+            const nationality = document.getElementById('edit-nationality').value;
+            const birthdate = document.getElementById('edit-birthdate').value;
+            const issue = document.getElementById('edit-issue').value;
+            const expiry = document.getElementById('edit-expiry').value;
+            const number = document.getElementById('edit-number').value;
+            const process = document.getElementById('edit-process').value;
+            
+            // Actualizar los valores en la pantalla de visualización
+            document.getElementById('dni-surname').textContent = surname;
+            document.getElementById('dni-firstname').textContent = firstname;
+            document.getElementById('dni-gender').textContent = gender;
+            document.getElementById('dni-nationality').textContent = nationality;
+            document.getElementById('dni-birthdate').textContent = birthdate;
+            document.getElementById('dni-issue').textContent = issue;
+            document.getElementById('dni-expiry').textContent = expiry;
+            document.getElementById('dni-number').textContent = number;
+            document.getElementById('dni-process').textContent = process;
+            document.getElementById('dni-name').textContent = firstname + ' ' + surname;
+            
+            // Ocultar la pantalla de edición
+            hideEditDniScreen();
+            
+            // Mostrar mensaje de éxito
+            alert('Los datos del DNI se han actualizado correctamente.');
+        }
+        
+        // Actualizar fecha y hora actual
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                day: 'numeric', 
+                month: 'numeric', 
+                year: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: false 
+            };
+            const formattedDate = now.toLocaleDateString('es-AR', options);
+            document.getElementById('currentDateTime').textContent = formattedDate;
+        }
+        
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        
+        // Agregar funcionalidad a los elementos de la pantalla principal
+        document.querySelectorAll('.service-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const serviceName = this.querySelector('.service-name').textContent;
+                if (serviceName === 'Documentos') {
+                    showScreen('dni-digital-screen');
+                } else {
+                    alert(`Has seleccionado: ${serviceName}`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
